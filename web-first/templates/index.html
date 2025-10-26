@@ -1,0 +1,25 @@
+{% extends "bootstrap/base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+{%block title%} Flasky{%endblock%}
+{% block content %}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+    <div class="alert alert-warning">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {{message}}
+    </div>
+    {%endfor%}
+</div>
+<div class="page-header">
+    <h1>Student Records</h1>
+</div>
+<a href="{{url_for('new_stud')}}">New Record</a>
+<h4>{{studs|length}} students</h4>
+{%for stud in studs%}
+<div>
+    <p>{{stud.student_name}}</p>
+    <a class="btn" href="{{url_for('edit_stud',stu_id=stud.student_id)}}">Edit</a>
+    <a class="btn" href="{{url_for('del_stud',stud_id=stud.student_id)}}">Delete</a>
+</div>
+{%endfor%}
+{% endblock %}
