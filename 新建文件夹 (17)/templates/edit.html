@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>编辑学生</h2>
+<form method="POST">
+    <div>
+        <label>姓名：</label>
+        <input type="text" name="name" value="{{ student.name }}" required>
+    </div>
+    <div>
+        <label>年龄：</label>
+        <input type="number" name="age" value="{{ student.age }}" required>
+    </div>
+    <div>
+        <label>年级：</label>
+        <input type="text" name="grade" value="{{ student.grade }}" required>
+    </div>
+    <button type="submit">保存</button>
+    <a href="{{ url_for('index') }}">取消</a>
+</form>
+{% endblock %}
