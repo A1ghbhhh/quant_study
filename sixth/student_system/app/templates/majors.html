@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}
+专业管理 - 学生管理系统
+{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+    <h1>专业列表</h1>
+    <a href="{{ url_for('main.new_major') }}" class="btn btn-primary">添加专业</a>
+</div>
+
+{% if major_stats %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>专业编号</th>
+            <th>专业名称</th>
+            <th>学生数量</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in major_stats %}
+        <tr>
+            <td>{{ item.major.id }}</td>
+            <td>{{ item.major.major_name }}</td>
+            <td>{{ item.count }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">
+    暂无专业信息，请点击上方按钮添加专业。
+</div>
+{% endif %}
+{% endblock %}
